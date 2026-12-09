@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Busca ingredientes en supermercados de Panamá y calcula el costo de tus recetas.">
+<title>Lyza</title>
+<link rel="stylesheet" href="./estilos.css">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' https: data:; style-src 'self'; script-src 'self'; connect-src 'self' https://skfmdaxarodhgxbnpwvq.supabase.co; object-src 'none'; base-uri 'none'; form-action 'self'; frame-src 'none'">
+<script type="module" src="./cloud.js"></script>
+</head>
+<body>
+<section id="cloud-login" class="view cloud-login" hidden>
+  <div class="panel">
+    <h1>Lyza</h1>
+    <p>Inicia sesión para acceder a tu recetario y a tus cotizaciones.</p>
+    <form id="cloud-auth">
+      <label class="block">Correo electrónico<input type="email" name="email" autocomplete="email" required></label>
+      <label class="block">Contraseña<input type="password" name="password" autocomplete="current-password" required></label>
+      <div class="toolbar spaced">
+        <button type="submit" value="login">Iniciar sesión</button>
+        <button class="quiet" type="submit" value="signup">Crear cuenta</button>
+      </div>
+    </form>
+    <p id="cloud-auth-status" role="status"></p>
+  </div>
+</section>
+<aside class="sidebar" hidden>
+  <a class="brand" href="#catalogo"><span class="mark" aria-hidden="true">L</span><span>Lyza</span></a>
+  <nav aria-label="Principal">
+    <a href="#catalogo" data-nav="catalogo">Catálogo</a>
+    <a href="#receta" data-nav="receta">Armar receta</a>
+    <a href="#recetario" data-nav="recetario">Recetario</a>
+    <a href="#seguimiento" data-nav="seguimiento">Seguimiento</a>
+    <a href="#fuentes" data-nav="fuentes">Supermercados</a>
+  </nav>
+  <div class="sidefoot">Panamá · USD</div>
+</aside>
+<main hidden>
+  <header class="top">
+    <span id="crumb">Catálogo</span>
+    <a class="recipe-shortcut" id="recipe-shortcut" href="#receta">Ver receta en curso</a>
+  </header>
+  <div id="cloud-controls" class="cloud-controls" hidden>
+    <span id="cloud-status" role="status"></span>
+    <button class="quiet compact" id="cloud-retry" type="button" hidden>Reintentar</button>
+    <button class="quiet compact" id="cloud-signout" type="button">Cerrar sesión</button>
+  </div>
+  <section id="catalogo" class="view">
+    <div class="intro"><h1>Encuentra tus ingredientes</h1><p>Busca en los catálogos de Panamá y añade una presentación a tu receta.</p></div>
+    <div class="catalog">
+        <form id="search" class="search" role="search"><label class="sr" for="q">Ingrediente o marca</label><input id="q" placeholder="Ej. harina de trigo, huevos, aceite" value="harina" maxlength="90"><button type="submit">Buscar</button></form>
+        <div class="filters">
+          <label>Tienda <select id="store"><option value="">Todas las tiendas</option></select></label>
+          <label>Orden <select id="sort"><option value="relevance">Relevancia</option><option value="price">Precio del envase</option><option value="mass">Precio por kg</option><option value="volume">Precio por litro</option><option value="pieces">Precio por unidad</option></select></label>
+        </div>
+        <div id="sysco-filter" class="filters" hidden>
+          <label>Categoría de Sysco <select id="sysco-category"><option value="">Todas las categorías</option></select></label>
+        </div>
+        <div class="results-head"><h2 id="results-title">Resultados</h2><span id="search-status" role="status"></span></div>
+        <div id="results" class="results"></div>
+        <div id="sysco-pages" class="toolbar spaced" aria-label="Páginas del catálogo" hidden>
+          <button class="quiet" id="sysco-prev" type="button">Anterior</button>
+          <span id="sysco-page"></span>
+          <button class="quiet" id="sysco-next" type="button">Siguiente</button>
+        </div>
+    </div>
+  </section>
+  <section id="receta" class="view" hidden>
+    <div class="intro"><h1>Armar receta</h1></div>
+    <div class="recipe-layout">
+      <div class="panel">
+        <div class="recipe-head"><h2 id="recipe-title">Receta en curso</h2><button class="link-btn" type="button" data-action="new">Nueva</button></div>
+        <label class="block">Nombre de la receta<input id="recipe-name" placeholder="Nombre de la receta"></label>
+        <div class="pair">
+          <label>Rendimiento<input id="yield" type="number" min="0.0001" step="any"></label>
+          <label>Unidad<select id="yield-unit"><option>porción</option><option>g</option><option>kg</option><option>ml</option><option>l</option><option>un</option></select></label>
+        </div>
+        <h2 class="divider-title">Ingredientes</h2>
+        <div id="lines" class="lines"></div>
+        <div class="recipe-ingredients">
+          <a class="recipe-shortcut" href="#catalogo">Buscar ingredientes</a>
+          <button class="quiet" type="button" data-action="manual">Añadir precio manual</button>
+          <button class="quiet" type="button" data-action="subrecipe">Añadir subreceta</button>
+        </div>
+        <details class="extras"><summary>Otros costos y margen</summary><label class="block">Otros costos (USD)<input id="extra" type="number" min="0" step="0.01"></label><label class="block">Margen sobre venta (%)<input id="margin" type="number" min="0" max="99.99" step="0.1"></label></details>
+      </div>
+      <aside class="panel recipe-cost" aria-labelledby="recipe-cost-title">
+        <h2 id="recipe-cost-title">Costeo</h2>
+        <div id="totals" class="totals"></div>
+        <div class="recipe-actions"><button type="button" data-action="save">Guardar receta</button><button class="quiet" type="button" data-action="save-sub">Guardar como subreceta</button></div>
+      </aside>
+    </div>
+  </section>
+  <section id="recetario" class="view" hidden>
+    <div class="intro"><h1>Recetario</h1><p>Edita tus recetas y subrecetas guardadas.</p></div>
+    <div class="toolbar"><button class="quiet" type="button" data-action="export">Exportar respaldo</button><button class="quiet" type="button" data-action="import">Importar respaldo</button><input id="import-file" type="file" accept=".json,application/json" hidden></div>
+    <div id="saved" class="cards"></div>
+  </section>
+  <section id="seguimiento" class="view" hidden>
+    <div class="intro"><h1>Seguimiento</h1><p>Conserva el precio, la fecha y la presentación del producto exacto que elegiste.</p></div>
+    <button type="button" data-action="refresh">Actualizar precios vigilados</button>
+    <div id="watched" class="cards spaced"></div>
+  </section>
+  <section id="fuentes" class="view" hidden>
+    <div class="intro"><h1>Supermercados</h1><p>Consulta el alcance de cada catálogo y abre la ficha original para confirmar disponibilidad.</p></div>
+    <h2>Catálogos conectados</h2><div id="active-sources" class="cards"></div>
+    <h2 class="divider-title">Cotizaciones de Sysco</h2>
+    <p>Explora todas las categorías de Sysco sin iniciar sesión. Las cotizaciones quedan en este navegador.</p>
+    <button class="quiet" type="button" data-action="browse-sysco">Abrir catálogo completo de Sysco</button>
+    <button type="button" data-action="import-sysco">Importar cotizaciones de Sysco</button>
+    <input id="sysco-file" type="file" accept=".json,application/json" hidden>
+    <details>
+      <summary>Pegar cotizaciones de Sysco</summary>
+      <form id="sysco-paste">
+        <label class="block">Cotizaciones en formato JSON<textarea id="sysco-paste-data" required rows="3" maxlength="4000000" spellcheck="false"></textarea></label>
+        <button class="quiet" type="submit">Guardar cotizaciones de Sysco</button>
+      </form>
+    </details>
+    <p id="sysco-count" role="status"></p>
+    <h2 class="divider-title">Consulta directa</h2><p>Para estas fuentes puedes abrir su sitio y registrar un precio manual.</p>
+    <div id="external-sources" class="cards"></div>
+  </section>
+</main>
+<dialog id="editor"><form id="editor-form"><div class="dialog-head"><h2 id="editor-title"></h2><button class="icon" id="editor-close" type="button" aria-label="Cerrar">×</button></div><div id="editor-fields"></div><button type="submit" class="full" id="editor-save">Añadir a la receta</button></form></dialog>
+<p class="toast" id="toast" role="status" hidden></p>
+</body>
+</html>
