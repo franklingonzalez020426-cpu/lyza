@@ -5,13 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="Busca ingredientes en supermercados de Panamá y calcula el costo de tus recetas.">
 <title>Lyza</title>
-<link rel="stylesheet" href="./estilos.css">
+<link rel="stylesheet" href="./estilos.4f408b07de.css">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' https: data:; style-src 'self'; script-src 'self'; connect-src 'self' https://kwoqpxuuggqtwwgwewlc.supabase.co; object-src 'none'; base-uri 'none'; form-action 'self'; frame-src 'none'">
 <script type="module" src="./cloud.js"></script>
 </head>
 <body>
 <section id="cloud-login" class="view cloud-login" hidden>
   <div class="panel">
+    <span class="mark" aria-hidden="true"></span>
     <h1>Lyza</h1>
     <p>Inicia sesión para acceder a tu recetario y a tus cotizaciones.</p>
     <form id="cloud-auth">
@@ -26,29 +27,34 @@
   </div>
 </section>
 <aside class="sidebar" hidden>
-  <a class="brand" href="#catalogo"><span class="mark" aria-hidden="true">L</span><span>Lyza</span></a>
+  <a class="brand" href="#catalogo"><span class="mark" aria-hidden="true"></span><span>Lyza</span></a>
   <nav aria-label="Principal">
-    <a href="#catalogo" data-nav="catalogo">Catálogo</a>
-    <a href="#receta" data-nav="receta">Armar receta</a>
-    <a href="#recetario" data-nav="recetario">Recetario</a>
-    <a href="#seguimiento" data-nav="seguimiento">Seguimiento</a>
-    <a href="#fuentes" data-nav="fuentes">Supermercados</a>
+    <a href="#catalogo" data-nav="catalogo"><span class="nav-mark" aria-hidden="true">◈</span>Catálogo</a>
+    <a href="#receta" data-nav="receta"><span class="nav-mark" aria-hidden="true">⊕</span>Armar receta</a>
+    <a href="#recetario" data-nav="recetario"><span class="nav-mark" aria-hidden="true">▤</span>Recetario</a>
+    <a href="#seguimiento" data-nav="seguimiento"><span class="nav-mark" aria-hidden="true">⌁</span>Seguimiento</a>
+    <a href="#fuentes" data-nav="fuentes"><span class="nav-mark" aria-hidden="true">◇</span>Supermercados</a>
   </nav>
   <div class="sidefoot">Panamá · USD</div>
 </aside>
 <main hidden>
   <header class="top">
     <span id="crumb">Catálogo</span>
-    <a class="recipe-shortcut" id="recipe-shortcut" href="#receta">Ver receta en curso</a>
+    <div class="top-actions">
+      <div id="cloud-controls" class="cloud-controls" hidden>
+        <span id="cloud-status" role="status"></span>
+        <button class="quiet compact" id="cloud-retry" type="button" hidden>Reintentar</button>
+        <button class="quiet compact" id="cloud-signout" type="button">Cerrar sesión</button>
+      </div>
+      <a class="recipe-shortcut" id="recipe-shortcut" href="#receta">Ver receta en curso</a>
+    </div>
   </header>
-  <div id="cloud-controls" class="cloud-controls" hidden>
-    <span id="cloud-status" role="status"></span>
-    <button class="quiet compact" id="cloud-retry" type="button" hidden>Reintentar</button>
-    <button class="quiet compact" id="cloud-signout" type="button">Cerrar sesión</button>
-  </div>
   <section id="catalogo" class="view">
-    <div class="intro"><h1>Encuentra tus ingredientes</h1><p>Busca en los catálogos de Panamá y añade una presentación a tu receta.</p></div>
+    <div class="intro catalog-hero">
+      <div><h1>Catálogo de ingredientes</h1><p>Compara precios y presentaciones en los supermercados de Panamá.</p></div>
+    </div>
     <div class="catalog">
+      <div class="search-panel">
         <form id="search" class="search" role="search"><label class="sr" for="q">Ingrediente o marca</label><input id="q" placeholder="Ej. harina de trigo, huevos, aceite" value="harina" maxlength="90"><button type="submit">Buscar</button></form>
         <div class="filters">
           <label>Tienda <select id="store"><option value="">Todas las tiendas</option></select></label>
@@ -57,6 +63,7 @@
         <div id="sysco-filter" class="filters" hidden>
           <label>Categoría de Sysco <select id="sysco-category"><option value="">Todas las categorías</option></select></label>
         </div>
+      </div>
         <div class="results-head"><h2 id="results-title">Resultados</h2><span id="search-status" role="status"></span></div>
         <div id="results" class="results"></div>
         <div id="sysco-pages" class="toolbar spaced" aria-label="Páginas del catálogo" hidden>
@@ -94,7 +101,7 @@
   </section>
   <section id="recetario" class="view" hidden>
     <div class="intro"><h1>Recetario</h1><p>Edita tus recetas y subrecetas guardadas.</p></div>
-    <div class="toolbar"><button class="quiet" type="button" data-action="export">Exportar respaldo</button><button class="quiet" type="button" data-action="import">Importar respaldo</button><input id="import-file" type="file" accept=".json,application/json" hidden></div>
+    <div class="toolbar"><a class="recipe-shortcut" href="#receta">Armar receta</a><button class="quiet" type="button" data-action="export">Exportar respaldo</button><button class="quiet" type="button" data-action="import">Importar respaldo</button><input id="import-file" type="file" accept=".json,application/json" hidden></div>
     <div id="saved" class="cards"></div>
   </section>
   <section id="seguimiento" class="view" hidden>
@@ -105,11 +112,14 @@
   <section id="fuentes" class="view" hidden>
     <div class="intro"><h1>Supermercados</h1><p>Consulta el alcance de cada catálogo y abre la ficha original para confirmar disponibilidad.</p></div>
     <h2>Catálogos conectados</h2><div id="active-sources" class="cards"></div>
+    <div class="panel sysco-panel">
     <h2 class="divider-title">Cotizaciones de Sysco</h2>
-    <p>Explora todas las categorías de Sysco sin iniciar sesión. Las cotizaciones quedan en este navegador.</p>
+    <p>Explora todas las categorías y usa las cotizaciones guardadas en Lyza.</p>
+    <div class="toolbar">
     <button class="quiet" type="button" data-action="browse-sysco">Abrir catálogo completo de Sysco</button>
     <button type="button" data-action="import-sysco">Importar cotizaciones de Sysco</button>
     <input id="sysco-file" type="file" accept=".json,application/json" hidden>
+    </div>
     <details>
       <summary>Pegar cotizaciones de Sysco</summary>
       <form id="sysco-paste">
@@ -118,6 +128,7 @@
       </form>
     </details>
     <p id="sysco-count" role="status"></p>
+    </div>
     <h2 class="divider-title">Consulta directa</h2><p>Para estas fuentes puedes abrir su sitio y registrar un precio manual.</p>
     <div id="external-sources" class="cards"></div>
   </section>
@@ -126,4 +137,3 @@
 <p class="toast" id="toast" role="status" hidden></p>
 </body>
 </html>
-
