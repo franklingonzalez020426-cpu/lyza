@@ -6,9 +6,9 @@
 <meta name="description" content="Busca ingredientes en supermercados de Panamá y calcula el costo de tus recetas.">
 <title>Lyza</title>
 <link rel="icon" type="image/svg+xml" sizes="any" href="./recetario.567cd101a7.svg">
-<link rel="stylesheet" href="./estilos.1f63176d7b.css">
+<link rel="stylesheet" href="./estilos.2897dc3433.css">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' https: data:; style-src 'self'; script-src 'self'; connect-src 'self' https://kwoqpxuuggqtwwgwewlc.supabase.co; object-src 'none'; base-uri 'none'; form-action 'self'; frame-src 'none'">
-<script type="module" src="./cloud-5IJBO3RJ.js"></script>
+<script type="module" src="./cloud-VP6AUZKL.js"></script>
 </head>
 <body>
 <svg class="symbols" aria-hidden="true" width="0" height="0">
@@ -38,14 +38,21 @@
   <symbol id="i-trash" viewBox="0 0 24 24"><path d="M3 6h18M9 6V3h6v3M5 6l1.5 15h11L19 6M10 10v7m4-7v7"/></symbol>
   <symbol id="i-cloud" viewBox="0 0 24 24"><path d="M5 18a4.5 4.5 0 0 1-.1-9A7 7 0 0 1 18 8a5 5 0 0 1 1 10M8 15l3 3 5-6"/></symbol>
   <symbol id="i-cross" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+  <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 10l9-8 9 8v11h-6v-7H9v7H3z"/></symbol>
+  <symbol id="i-cart" viewBox="0 0 24 24"><path d="M2 3h3l3 13h11l3-9H6M10 20a1 1 0 1 0-2 0 1 1 0 1 0 2 0M20 20a1 1 0 1 0-2 0 1 1 0 1 0 2 0"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></symbol>
+  <symbol id="i-print" viewBox="0 0 24 24"><path d="M6 8V3h12v5M6 17H3V8h18v9h-3M6 14h12v7H6zM17 11h1"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><path d="M9 9h12v12H9zM5 15H3V3h12v2"/></symbol>
+  <symbol id="i-compare" viewBox="0 0 24 24"><path d="M3 7h18l-4-4M21 17H3l4 4"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><path d="M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M12 6v6l4 2"/></symbol>
 </svg>
 <section id="cloud-login" class="view cloud-login" hidden>
   <div class="login-book">
     <div class="login-art" aria-hidden="true"></div>
     <div class="login-page">
       <h1><img class="mark" src="./recetario.567cd101a7.svg" alt="" width="72" height="72">Lyza</h1>
-      <h2>Inicia sesión</h2>
-      <p>Accede a tus recetas y cotizaciones.</p>
+      <h2 id="auth-heading">Inicia sesión</h2>
+      <p id="auth-help">Accede a tus recetas y cotizaciones.</p>
       <form id="cloud-auth">
         <label for="email">Correo electrónico</label>
         <div class="input-icon"><svg class="glyph" aria-hidden="true"><use href="#i-mail"/></svg><input id="email" type="email" name="email" autocomplete="email" placeholder="tu@correo.com" required></div>
@@ -54,8 +61,9 @@
           <svg class="glyph" aria-hidden="true"><use href="#i-lock"/></svg><input id="password" type="password" name="password" autocomplete="current-password" placeholder="Tu contraseña" required>
           <button class="show-password" type="button" aria-label="Mostrar contraseña" aria-controls="password" title="Mostrar contraseña"><svg class="glyph" aria-hidden="true"><use href="#i-eye"/></svg></button>
         </div>
-        <button type="submit" value="login">Iniciar sesión <svg class="glyph" aria-hidden="true"><use href="#i-arrow"/></svg></button>
-        <div class="signup">¿Primera vez aquí? <button type="submit" value="signup">Crear cuenta</button></div>
+        <button type="button" id="auth-forgot">¿Olvidaste tu contraseña?</button>
+        <button type="submit" id="auth-submit" value="login"><span>Iniciar sesión</span> <svg class="glyph" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+        <div class="signup"><span>¿Primera vez aquí?</span> <button id="auth-mode" type="button">Crear cuenta</button></div>
       </form>
       <p id="cloud-auth-status" role="status"></p>
     </div>
@@ -63,32 +71,79 @@
 </section>
 <aside class="sidebar" hidden>
   <div class="app-bar">
-    <a class="brand" href="#catalogo"><img class="mark" src="./recetario.567cd101a7.svg" alt="" width="54" height="54"><span>Lyza</span></a>
+    <a class="brand" href="#inicio"><img class="mark" src="./recetario.567cd101a7.svg" alt="" width="54" height="54"><span>Lyza</span></a>
     <nav aria-label="Principal">
+      <a href="#inicio" data-nav="inicio" aria-label="Inicio"><svg class="glyph" aria-hidden="true"><use href="#i-home"/></svg><span>Inicio</span><span class="short">Inicio</span></a>
       <a href="#catalogo" data-nav="catalogo" aria-label="Catálogo"><svg class="glyph" aria-hidden="true"><use href="#i-catalog"/></svg><span>Catálogo</span><span class="short">Catálogo</span></a>
       <a href="#receta" data-nav="receta" aria-label="Armar receta"><svg class="glyph" aria-hidden="true"><use href="#i-chef"/></svg><span>Armar receta</span><span class="short">Armar</span></a>
       <a href="#recetario" data-nav="recetario" aria-label="Recetario"><svg class="glyph" aria-hidden="true"><use href="#i-book"/></svg><span>Recetario</span><span class="short">Recetario</span></a>
+      <a href="#compras" data-nav="compras" aria-label="Compras"><svg class="glyph" aria-hidden="true"><use href="#i-cart"/></svg><span>Compras</span><span class="short">Compras</span></a>
       <a href="#seguimiento" data-nav="seguimiento" aria-label="Seguimiento"><svg class="glyph" aria-hidden="true"><use href="#i-chart"/></svg><span>Seguimiento</span><span class="short">Precios</span></a>
-      <a href="#fuentes" data-nav="fuentes" aria-label="Supermercados"><svg class="glyph" aria-hidden="true"><use href="#i-store"/></svg><span>Supermercados</span><span class="short">Tiendas</span></a>
+      <a href="#fuentes" data-nav="fuentes" aria-label="Supermercados"><svg class="glyph" aria-hidden="true"><use href="#i-store"/></svg><span>Tiendas</span><span class="short">Tiendas</span></a>
     </nav>
     <div class="top-actions">
+      <button class="icon menu-toggle" type="button" id="more" aria-label="Más opciones" aria-haspopup="dialog"><svg class="glyph" aria-hidden="true"><use href="#i-menu"/></svg></button>
       <a class="recipe-shortcut" id="recipe-shortcut" href="#receta"><svg class="glyph" aria-hidden="true"><use href="#i-chef"/></svg><span>Mi receta</span><b id="recipe-count" hidden></b></a>
       <div id="cloud-controls" class="cloud-controls" hidden>
         <span class="sync"><svg class="glyph" aria-hidden="true"><use href="#i-cloud"/></svg><span id="cloud-status" role="status"></span></span>
         <button class="quiet compact" id="cloud-retry" type="button" hidden>Reintentar</button>
-        <button id="cloud-signout" type="button" aria-label="Cerrar sesión" title="Cerrar sesión"><svg class="glyph" aria-hidden="true"><use href="#i-logout"/></svg></button>
+        <button id="account" type="button" aria-label="Mi cuenta" aria-haspopup="dialog" title="Mi cuenta"></button>
       </div>
     </div>
   </div>
 </aside>
 <main hidden>
+  <section id="inicio" class="view" hidden>
+    <div class="intro"><h1>Mi cocina</h1><p id="home-date"></p></div>
+    <div class="home-stats" id="home-stats"></div>
+    <div class="home-grid">
+      <div>
+        <article class="panel draft-banner" id="current"></article>
+        <div class="section-row"><h2>Recetas recientes</h2><a href="#recetario">Ver todas <svg class="glyph" aria-hidden="true"><use href="#i-arrow"/></svg></a></div>
+        <div id="recent-recipes"></div>
+      </div>
+      <div>
+        <section class="panel quick-search">
+          <h2>Consultar precios</h2>
+          <form id="quick-search"><label class="input-icon" aria-label="Ingrediente"><svg class="glyph" aria-hidden="true"><use href="#i-search"/></svg><input type="search" id="quick-q" placeholder="Ingrediente o marca"></label><button aria-label="Buscar en el catálogo" type="submit"><svg class="glyph" aria-hidden="true"><use href="#i-search"/></svg></button></form>
+          <div id="home-history" class="chips"></div>
+          <button type="button" data-action="browse-sysco" class="plain"><svg class="glyph" aria-hidden="true"><use href="#i-store"/></svg><span>Sysco Panamá<small id="home-sysco"></small></span><svg class="glyph" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+        </section>
+        <div class="section-row"><h2>Precios vigilados</h2><a href="#seguimiento">Ver todos <svg class="glyph" aria-hidden="true"><use href="#i-arrow"/></svg></a></div>
+        <div id="home-prices"></div>
+      </div>
+    </div>
+  </section>
+  <section id="compras" class="view" hidden>
+    <div class="intro"><h1>Compras</h1><p>Combina recetas y calcula los envases que necesitas por tienda.</p></div>
+    <div class="shopping">
+      <div class="panel plan-builder">
+        <h2>Plan de producción</h2>
+        <form id="plan-add">
+          <label class="block">Receta o subreceta<select id="plan-select" required></select></label>
+          <label class="block" id="plan-label"><span>Cantidad</span><input id="plan-amount" type="number" min="0.0001" step="any" required></label>
+          <button class="full"><svg class="glyph" aria-hidden="true"><use href="#i-add"/></svg>Añadir al plan</button>
+        </form>
+        <div id="planned"></div>
+        <button type="button" data-action="clear-plan" class="plain danger"><svg class="glyph" aria-hidden="true"><use href="#i-trash"/></svg>Vaciar lista</button>
+      </div>
+      <div class="panel purchases">
+        <div class="section-row"><h2>Lista de compras</h2><div class="toolbar"><button type="button" data-action="csv" class="quiet compact"><svg class="glyph" aria-hidden="true"><use href="#i-export"/></svg>CSV</button><button type="button" data-action="print-list" class="quiet compact"><svg class="glyph" aria-hidden="true"><use href="#i-print"/></svg>Imprimir</button></div></div>
+        <div id="grocery-list"></div>
+      </div>
+    </div>
+  </section>
+  <section id="ficha" class="view" hidden>
+    <div id="recipe-detail"></div>
+  </section>
   <section id="catalogo" class="view">
     <div class="intro"><h1>Catálogo<span> de ingredientes</span></h1><p>Compara presentaciones y precios de los supermercados de Panamá.</p></div>
     <div class="catalog">
+      <div id="replace-note" class="notice" hidden></div>
       <div class="search-panel">
         <form id="search" class="search" role="search">
           <label for="q">Ingrediente o marca</label>
-          <div class="input-icon"><svg class="glyph" aria-hidden="true"><use href="#i-search"/></svg><input id="q" type="search" placeholder="Ej. harina de trigo, huevos, aceite" value="harina" maxlength="90"></div>
+          <div class="input-icon"><svg class="glyph" aria-hidden="true"><use href="#i-search"/></svg><input id="q" type="search" placeholder="Ej. harina de trigo, huevos, aceite" maxlength="90"></div>
           <button type="submit">Buscar</button>
         </form>
         <div class="filters">
@@ -99,6 +154,7 @@
           <label>Categoría de Sysco <select id="sysco-category"><option value="">Todas las categorías</option></select></label>
         </div>
       </div>
+        <div class="chips" id="catalog-history"></div><div id="comparison" hidden></div>
         <div class="results-head"><h2 id="results-title">Resultados</h2><span id="search-status" role="status"></span></div>
         <div id="results" class="results"></div>
         <div id="sysco-pages" class="toolbar spaced" aria-label="Páginas del catálogo" hidden>
@@ -113,7 +169,11 @@
     <div class="recipe-layout">
       <div class="panel">
         <div class="recipe-head"><h2 id="recipe-title">Receta en curso</h2><button class="link-btn" type="button" data-action="new"><svg class="glyph" aria-hidden="true"><use href="#i-add"/></svg>Nueva</button></div>
-        <label class="block">Nombre de la receta<input id="recipe-name" placeholder="Ej. Tarta de limón"></label>
+        <div class="recipe-fields">
+          <label>Nombre de la receta<input id="recipe-name" maxlength="140" placeholder="Ej. Tarta de limón"></label>
+          <label>Categoría<input id="category" maxlength="60" list="category-list" placeholder="Ej. Postres"></label>
+          <datalist id="category-list"></datalist>
+        </div>
         <div class="pair">
           <label>Rendimiento<input id="yield" type="number" min="0.0001" step="any"></label>
           <label>Unidad<select id="yield-unit"><option>porción</option><option>g</option><option>kg</option><option>ml</option><option>l</option><option>un</option></select></label>
@@ -125,23 +185,36 @@
           <button class="quiet" type="button" data-action="manual"><svg class="glyph" aria-hidden="true"><use href="#i-edit"/></svg>Añadir precio manual</button>
           <button class="quiet" type="button" data-action="subrecipe"><svg class="glyph" aria-hidden="true"><use href="#i-book"/></svg>Añadir subreceta</button>
         </div>
-        <details class="extras"><summary>Otros costos y margen</summary><label class="block">Otros costos (USD)<input id="extra" type="number" min="0" step="0.01"></label><label class="block">Margen sobre venta (%)<input id="margin" type="number" min="0" max="99.99" step="0.1"></label></details>
+        <details class="extras"><summary>Preparación y notas</summary>
+          <label class="block">Duración (minutos)<input id="duration" type="number" min="0" step="1" placeholder="Ej. 45"></label>
+          <label class="block">Instrucciones<textarea rows="6" id="instructions" maxlength="12000" placeholder="Pasos de preparación, cocción y conservación"></textarea></label>
+        </details>
       </div>
       <aside class="panel recipe-cost" aria-labelledby="recipe-cost-title">
         <h2 id="recipe-cost-title"><svg class="glyph" aria-hidden="true"><use href="#i-calc"/></svg>Costeo</h2>
-        <div id="totals" class="totals"></div>
+        <div class="pricing-fields">
+          <label>Otros costos (USD)<input id="extra" type="number" min="0" step="0.01"></label>
+          <label>Margen de venta (%)<input id="margin" type="number" min="0" max="99.99" step="0.01"></label>
+        </div>
+        <div id="totals" aria-live="polite" class="totals"></div>
         <div class="recipe-actions"><button type="button" data-action="save"><svg class="glyph" aria-hidden="true"><use href="#i-save"/></svg>Guardar receta</button><button class="quiet" type="button" data-action="save-sub"><svg class="glyph" aria-hidden="true"><use href="#i-book"/></svg>Guardar como subreceta</button></div>
       </aside>
     </div>
   </section>
   <section id="recetario" class="view" hidden>
-    <div class="intro"><h1>Recetario</h1><p>Edita tus recetas y subrecetas guardadas.</p></div>
+    <div class="intro"><h1>Recetario</h1><p>Organiza tus recetas, ajusta cantidades y prepara tus compras.</p></div>
     <div class="toolbar"><a class="recipe-shortcut" href="#receta"><svg class="glyph" aria-hidden="true"><use href="#i-add"/></svg>Armar receta</a><button class="quiet" type="button" data-action="export"><svg class="glyph" aria-hidden="true"><use href="#i-export"/></svg>Exportar respaldo</button><button class="quiet" type="button" data-action="import"><svg class="glyph" aria-hidden="true"><use href="#i-import"/></svg>Importar respaldo</button><input id="import-file" type="file" accept=".json,application/json" hidden></div>
+    <div class="library-tools">
+      <label class="input-icon" aria-label="Buscar en el recetario"><svg class="glyph" aria-hidden="true"><use href="#i-search"/></svg><input type="search" id="find-recipe" placeholder="Buscar por receta o ingrediente"></label>
+      <select id="recipe-type" aria-label="Tipo"><option value="">Todos los tipos</option><option value="r">Recetas</option><option value="s">Subrecetas</option></select>
+      <select id="recipe-category" aria-label="Categoría"></select>
+      <select id="recipe-order" aria-label="Ordenar"><option value="date">Más recientes</option><option value="name">Nombre A–Z</option><option value="cost">Menor costo total</option></select>
+    </div>
     <div id="saved" class="cards"></div>
   </section>
   <section id="seguimiento" class="view" hidden>
     <div class="intro"><h1>Seguimiento</h1><p>Consulta los cambios de precio de tus productos vigilados.</p></div>
-    <button type="button" data-action="refresh"><svg class="glyph" aria-hidden="true"><use href="#i-refresh"/></svg>Actualizar precios vigilados</button>
+    <div class="toolbar"><label class="input-icon" aria-label="Buscar en seguimiento"><svg class="glyph" aria-hidden="true"><use href="#i-search"/></svg><input type="search" id="find-watch" placeholder="Producto o tienda"></label><button type="button" data-action="refresh"><svg class="glyph" aria-hidden="true"><use href="#i-refresh"/></svg>Actualizar precios</button></div><p class="muted small spaced" id="tracking-info"></p>
     <div id="watched" class="cards spaced"></div>
   </section>
   <section id="fuentes" class="view" hidden>
@@ -168,6 +241,21 @@
     <div id="external-sources" class="cards"></div>
   </section>
 </main>
+<dialog id="account-dialog" aria-label="Mi cuenta">
+  <form method="dialog" class="dialog-head"><h2>Mi cuenta</h2><button class="icon" aria-label="Cerrar"><svg class="glyph" aria-hidden="true"><use href="#i-cross"/></svg></button></form>
+  <p id="account-email"></p>
+  <p id="account-status" class="small"></p>
+  <div class="toolbar spaced">
+    <button type="button" data-action="export" class="quiet"><svg class="glyph" aria-hidden="true"><use href="#i-export"/></svg>Exportar respaldo</button>
+    <button id="cloud-signout" type="button"><svg class="glyph" aria-hidden="true"><use href="#i-logout"/></svg>Cerrar sesión</button>
+  </div>
+</dialog>
+<dialog id="more-dialog" aria-label="Más opciones">
+  <form method="dialog" class="dialog-head"><h2>Más opciones</h2><button class="icon" aria-label="Cerrar"><svg class="glyph" aria-hidden="true"><use href="#i-cross"/></svg></button></form>
+  <a href="#seguimiento"><svg class="glyph" aria-hidden="true"><use href="#i-chart"/></svg> Seguimiento de precios</a>
+  <a href="#fuentes"><svg class="glyph" aria-hidden="true"><use href="#i-store"/></svg> Supermercados y Sysco</a>
+  <a href="#recetario"><svg class="glyph" aria-hidden="true"><use href="#i-book"/></svg> Recetario y respaldos</a>
+</dialog>
 <dialog id="editor" aria-labelledby="editor-title">
   <form id="editor-form">
     <div class="dialog-head"><h2 id="editor-title"></h2><button class="icon" id="editor-close" type="button" aria-label="Cerrar"><svg class="glyph" aria-hidden="true"><use href="#i-cross"/></svg></button></div>
